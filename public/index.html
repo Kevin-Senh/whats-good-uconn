@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111b35">
+  <meta name="description" content="Explore the Storrs dining hall menus and see what student diners rate highest for each meal.">
+  <title>What's Good? Dining at UConn</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#dining">Skip to dining halls</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="What's Good? Dining at UConn home"><span class="brand-mark" aria-hidden="true">W<span>?</span></span><span><b>What's Good?</b><small>DINING AT UCONN</small></span></a>
+      <nav aria-label="Main navigation"><a href="#dining">Dining halls</a><a href="https://dining.uconn.edu/hours/" target="_blank" rel="noopener">UConn hours</a></nav>
+      <button id="demo-toggle" class="button button-outline" type="button" aria-pressed="false">Try demo</button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true" class="location-mark"></span> STORRS CAMPUS</p>
+        <h1 id="headline">What's<br><em>Good?</em></h1>
+        <p>Find your next meal with UConn menus and ratings from people who ate there.</p>
+        <a class="button button-yellow" href="#dining">Explore dining halls</a>
+      </div>
+      <div class="hero-image" aria-hidden="true"></div>
+    </section>
+
+    <section class="dashboard" id="dining" aria-labelledby="dining-title">
+      <div class="section-heading">
+        <div><h2 id="dining-title">Dining halls</h2><p id="dashboard-caption">Compare the eight halls at Storrs.</p></div>
+        <div class="date-controls">
+          <label for="day" class="sr-only">Menu date</label><input id="day" type="date">
+          <button id="today" type="button" class="button button-outline">Today</button>
+        </div>
+      </div>
+      <div class="control-bar">
+        <div class="meal-picker" aria-label="Meal" role="group">
+          <button type="button" data-meal="Breakfast" aria-pressed="false">Breakfast</button>
+          <button type="button" data-meal="Lunch" aria-pressed="false">Lunch</button>
+          <button type="button" data-meal="Dinner" aria-pressed="false">Dinner</button>
+        </div>
+        <label class="search"><span aria-hidden="true" class="search-icon"></span><span class="sr-only">Search halls or dishes</span><input id="search" type="search" placeholder="Search halls or dishes"></label>
+      </div>
+      <p class="notice" id="notice" role="status" aria-live="polite">Loading Dining Services menus…</p>
+      <div class="board-line"><h3 id="board-title">Meal rankings</h3><span id="rank-hint">5 ratings to rank</span></div>
+      <div id="leader" class="leader" hidden></div>
+      <div class="cards" id="cards" aria-busy="true"></div>
+      <p id="hours-note" class="hours-note" hidden>* Service status uses posted schedules. <a href="https://dining.uconn.edu/hours/" target="_blank" rel="noopener">Check for special hours.</a></p>
+    </section>
+  </main>
+  <footer><div class="shell footer-inner"><span>What's Good? <span class="muted">Independent student dining app</span></span><div><a href="https://dining.uconn.edu/nutrition/" target="_blank" rel="noopener">Official menus</a><a href="https://dining.uconn.edu/hours/" target="_blank" rel="noopener">Official hours</a></div></div></footer>
+  <dialog id="detail" aria-labelledby="dialog-title">
+    <div id="dialog-content"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

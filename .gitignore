@@ -1,0 +1,8 @@
+dist/
+.local/
+.env*
+.dev.vars*
+.wrangler/
+.deploy-secrets.json
+.npm-cache/
+node_modules/
